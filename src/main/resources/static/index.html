@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mini Library</h1>
+  <div id="userbox" hidden><span id="who"></span> <button id="logout" class="alt">Logout</button></div>
+</header>
+<main>
+  <section id="authView" class="card">
+    <h2>Login / Register</h2>
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password (min 6 chars)">
+    <div class="row"><button id="loginBtn">Login</button><button id="regBtn" class="alt">Register</button></div>
+    <p class="hint">First registered user becomes Admin.</p>
+    <p id="authMsg" class="msg"></p>
+  </section>
+
+  <section id="appView" hidden>
+    <div id="adminBox" class="card" hidden>
+      <h2>Add book (Admin)</h2>
+      <div class="row">
+        <input id="t" placeholder="Title">
+        <input id="a" placeholder="Author">
+        <input id="c" type="number" min="1" value="1" style="max-width:90px">
+        <button id="addBtn">Add</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Books</h2>
+      <input id="q" placeholder="Search title or author...">
+      <div class="scroll"><table>
+        <thead><tr><th>Title</th><th>Author</th><th>Available</th><th></th></tr></thead>
+        <tbody id="books"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>My issued books</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Book</th><th>Issued</th><th>Returned</th></tr></thead>
+        <tbody id="issues"></tbody>
+      </table></div>
+    </div>
+    <p id="msg" class="msg"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
